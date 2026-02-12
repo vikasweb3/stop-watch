@@ -1,0 +1,121 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+}
+
+/* MAIN CARD */
+.stopwatch-container {
+    width: 320px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(18px);
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+    animation: float 4s ease-in-out infinite;
+}
+
+/* FLOAT EFFECT */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* TIME DISPLAY */
+#display {
+    font-size: 3.2rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+    color: #fff;
+    text-shadow:
+        0 0 10px rgba(0, 255, 255, 0.6),
+        0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+/* BUTTON CONTAINER */
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* BUTTON BASE */
+.buttons button {
+    flex: 1;
+    padding: 0.8rem 0;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* BUTTON GLOW EFFECT */
+.buttons button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.2);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.buttons button:hover::before {
+    opacity: 1;
+}
+
+/* START */
+#startBtn {
+    background: linear-gradient(135deg, #00ff87, #00c853);
+    box-shadow: 0 0 15px rgba(0, 255, 135, 0.6);
+}
+
+#startBtn:hover {
+    transform: translateY(-2px) scale(1.03);
+}
+
+/* STOP */
+#stopBtn {
+    background: linear-gradient(135deg, #ff416c, #ff1744);
+    box-shadow: 0 0 15px rgba(255, 65, 108, 0.6);
+}
+
+#stopBtn:hover {
+    transform: translateY(-2px) scale(1.03);
+}
+
+/* RESET */
+#resetBtn {
+    background: linear-gradient(135deg, #2979ff, #00b0ff);
+    box-shadow: 0 0 15px rgba(41, 121, 255, 0.6);
+}
+
+#resetBtn:hover {
+    transform: translateY(-2px) scale(1.03);
+}
+
+/* ACTIVE PRESS */
+.buttons button:active {
+    transform: scale(0.95);
+}
